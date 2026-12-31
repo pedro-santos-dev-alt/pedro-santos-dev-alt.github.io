@@ -7,13 +7,20 @@ void main() { gl_Position = vec4(pos, 0., 1.); }`;
 
 const COMMON = `#version 300 es
 precision highp float;
+precision highp int;
 out vec4 frag;
 uniform vec2 uRes;      // tamanho em px de CSS
 uniform float uScale;   // px do canvas por px de CSS
 uniform float uTime;
 uniform vec2 uMouse;    // px de CSS
 
-float hash(vec2 p) { p = fract(p * vec2(123.34, 345.45)); p += dot(p, p + 34.345); return fract(p.x * p.y); }
+// Aleatório com inteiros: dá o mesmo valor em qualquer placa gráfica. Com fract() em vírgula
+// flutuante, alguns telemóveis arredondam de outra forma e o ruído parte-se nas junções das células.
+float hash(vec2 p) {
+  uvec2 q = uvec2(ivec2(p) + 32768) * uvec2(1597334673u, 3812015801u);
+  uint n = (q.x ^ q.y) * 1597334673u;
+  return float((n ^ (n >> 15)) >> 8) / 16777216.;
+}
 float noise(vec2 p) {
   vec2 i = floor(p), f = fract(p);
   f = f * f * f * (f * (f * 6. - 15.) + 10.);
@@ -44,7 +51,7 @@ vec3 silk(vec2 px, float lift) {
   c += vec3(.30, .14, .62) * exp(-m * m * 9.) * .30;
   return c;
 }
-float grain() { return (hash(gl_FragCoord.xy + fract(uTime) * 61.) - .5) * .032; }
+float grain() { return (hash(floor(gl_FragCoord.xy) + floor(fract(uTime) * 61.) * 17.) - .5) * .032; }
 `;
 
 const BACKDROP = `${COMMON}

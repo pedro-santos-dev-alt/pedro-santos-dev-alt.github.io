@@ -3,6 +3,82 @@
   if (year) year.textContent = new Date().getFullYear();
 
   const english = {
+    "Plugin para jogo": "Game plugin",
+    "Em desenvolvimento": "In development",
+    "Aplicação desktop": "Desktop application",
+    "Aplicação web e API": "Web application and API",
+    "Website académico": "Academic website",
+    "Programa de consola": "Console program",
+    "Gestão de biblioteca em C": "Library management in C",
+    "Tecla F10 roxa e iluminada numa avenida de arranha-céus ao pôr do sol": "Glowing purple F10 key on an avenue of skyscrapers at sunset",
+    "Disquete roxa com a etiqueta .bak ao lado de uma grua que levanta uma moeda de XP": "Purple floppy disk labelled .bak next to a crane lifting an XP coin",
+    "Estante com caixas de peças, uma delas a laranja a avisar stock baixo, e um telemóvel aberto na bancada": "Shelves of part boxes, one glowing orange for low stock, and an open phone on the workbench",
+    "Placa gráfica com três ventoinhas iluminadas à frente de quatro colunas de FPS": "Graphics card with three glowing fans in front of four FPS columns",
+    "Dois cocktails num balcão de madeira, com azulejo aos quadrados e o néon Memórias ao fundo": "Two cocktails on a wooden bar, with chequered tiles and the Memórias neon sign behind",
+    "Folha com linhas de texto e uma lupa sobre uma palavra destacada": "Page of text with a magnifying glass over a highlighted word",
+    "Livros numa prateleira entre duas chavetas douradas, com um livro aberto e um cartão de leitor": "Books on a shelf between two golden curly braces, with an open book and a reader card",
+    "Trainer para o modo História do GTA V Enhanced, com um menu que abre com F10 e opções para jogador, armas, veículos e mundo. Ainda falta confirmar o funcionamento dentro do jogo.": "A trainer for GTA V Enhanced Story Mode, with a menu that opens with F10 and options for the player, weapons, vehicles and world. It still needs to be confirmed working in the game.",
+    "Editor de saves em Python que altera o dinheiro pessoal, o XP e o saldo da empresa diretamente nos ficheiros do jogo.": "A save editor written in Python that changes personal money, XP and company balance directly in the game files.",
+    "Aplicação para uma loja de assistência técnica gerir peças, clientes e reparações. A API foi feita com Node.js, Express e PostgreSQL.": "An application for a repair shop to manage parts, customers and repairs. The API was built with Node.js, Express and PostgreSQL.",
+    "Website que compara quatro placas gráficas RTX em Cyberpunk 2077, Indiana Jones e Alan Wake 2.": "A website comparing four RTX graphics cards in Cyberpunk 2077, Indiana Jones and Alan Wake 2.",
+    "Website do bar Memórias no Mercado, com galeria, página sobre o espaço e um menu que vem de uma base de dados MySQL.": "The website of the bar Memórias no Mercado, with a gallery, an about page and a menu loaded from a MySQL database.",
+    "Editor de texto para Windows feito em C# com Windows Forms, que abre, guarda e imprime ficheiros TXT e RTF.": "A text editor for Windows built in C# with Windows Forms, which opens, saves and prints TXT and RTF files.",
+    "Projeto académico do IPB: um programa de consola em C para gerir os livros, os leitores e os empréstimos de uma biblioteca.": "An academic project for IPB: a console program in C to manage a library’s books, readers and loans.",
+    "Bloqueia as ações quando deteta uma sessão online": "Blocks its actions when it detects an online session",
+    "Três variantes: ScriptHookV, ReShade e RAGE Plugin Hook": "Three variants: ScriptHookV, ReShade and RAGE Plugin Hook",
+    "Cria uma cópia .bak antes de gravar": "Creates a .bak copy before saving",
+    "Valida os valores e mantém iguais os dois ficheiros da empresa": "Validates values and keeps both company files in sync",
+    "Desconta a peça ao stock quando a reparação é concluída": "Takes the part out of stock when a repair is completed",
+    "Mostra o total faturado com IVA e avisa quando há pouco stock": "Shows the total invoiced with VAT and warns when stock is low",
+    "Gráficos de FPS médios, 1% mais baixos e consumo": "Charts of average FPS, 1% lows and power draw",
+    "Página de notícias recolhidas com um servidor Node.js": "News page collected by a Node.js server",
+    "Início de sessão e perfil de utilizador": "Login and user profile",
+    "Gestão do menu reservada ao administrador": "Menu management for administrators only",
+    "Localiza e substitui texto com expressões regulares": "Finds and replaces text with regular expressions",
+    "Tipo e tamanho de letra, negrito e itálico": "Font, size, bold and italic",
+    "Regista empréstimos e devoluções": "Records loans and returns",
+    "Guarda os dados em ficheiros de texto e mostra relatórios": "Stores data in text files and shows reports",
+    "Ficheiros de texto": "Text files",
+    "Individual": "Individual",
+    "Grupo de 3": "Group of 3",
+    "Atividade": "Activity",
+    "Equipa": "Team",
+    "projetos": "projects",
+    "linguagens": "languages",
+    "Dados dos repositórios a 31 dez. 2026": "Repository data as of 31 Dec 2026",
+    "Projeto selecionado": "Selected project",
+    "Escolhe um projeto": "Choose a project",
+    "Commits por mês": "Commits per month",
+    "Projetos por linguagem": "Projects by language",
+    "Captura real do projeto": "Real screenshot of the project",
+    "Ver captura real": "Show real screenshot",
+    "Ver ilustração": "Show illustration",
+    "out. 2026": "Oct 2026",
+    "mar. 2026": "Mar 2026",
+    "mar. 2025 a mai. 2026": "Mar 2025 to May 2026",
+    "mai. 2026": "May 2026",
+    "mai. a jun. 2025": "May to Jun 2025",
+    "dez. 2024 a jan. 2025": "Dec 2024 to Jan 2025",
+    "dez. 2024": "Dec 2024",
+    "jan. 2025": "Jan 2025",
+    "fev. 2025": "Feb 2025",
+    "mar. 2025": "Mar 2025",
+    "abr. 2025": "Apr 2025",
+    "mai. 2025": "May 2025",
+    "jun. 2025": "Jun 2025",
+    "jul. 2025": "Jul 2025",
+    "ago. 2025": "Aug 2025",
+    "set. 2025": "Sep 2025",
+    "out. 2025": "Oct 2025",
+    "nov. 2025": "Nov 2025",
+    "dez. 2025": "Dec 2025",
+    "jan. 2026": "Jan 2026",
+    "fev. 2026": "Feb 2026",
+    "abr. 2026": "Apr 2026",
+    "jun. 2026": "Jun 2026",
+    "jul. 2026": "Jul 2026",
+    "ago. 2026": "Aug 2026",
+    "set. 2026": "Sep 2026",
     'Início': 'Home', 'Percurso': 'Experience', 'Projetos': 'Projects', 'Contacto': 'Contact',
     'Portefólio de Pedro Teixeira Santos: desenvolvimento de software, sistemas e suporte técnico em Chaves, Portugal.': 'Portfolio of Pedro Teixeira Santos: software development, systems and technical support in Chaves, Portugal.',
     'Conhece os projetos, competências e percurso de Pedro Teixeira Santos.': 'Explore Pedro Teixeira Santos’ projects, skills and experience.',
@@ -123,33 +199,16 @@
     'Português (nativo)': 'Portuguese (native)', 'Inglês': 'English', 'Fechar': 'Close', 'Ligações': 'Links'
   };
 
-  const filters = document.querySelectorAll('[data-filter]');
-  const projectCards = document.querySelectorAll('.project[data-category]');
-  const filterStatus = document.querySelector('.filter-status');
-  filters.forEach((button) => button.addEventListener('click', () => {
-    const category = button.dataset.filter;
-    let visibleCount = 0;
-    filters.forEach((filter) => {
-      const selected = filter === button;
-      filter.setAttribute('aria-pressed', String(selected));
-    });
-    projectCards.forEach((card) => {
-      const isVisible = category === 'all' || card.dataset.category === category;
-      card.hidden = !isVisible;
-      if (isVisible) visibleCount += 1;
-    });
-    if (filterStatus) filterStatus.textContent = language === 'en' ? `${visibleCount} ${visibleCount === 1 ? 'project' : 'projects'} shown.` : `${visibleCount} ${visibleCount === 1 ? 'projeto apresentado' : 'projetos apresentados'}.`;
-  }));
-
-  const projects = {
-    gtatrainer: { image: 'images/gta5-enhanced-story-trainer.svg', rows: ['C++', 'ScriptHookV', 'ASI plugin'], summary: 'Trainer nativo para o modo História offline, com menu F7 para opções de jogador, armas, veículos e mundo. O menu bloqueia ações quando deteta uma sessão online.', title: 'GTA V Enhanced Story Trainer', kicker: 'Plugin .asi · C++ · ScriptHookV', copy: 'Trainer nativo para o modo História offline do GTA V Enhanced. O menu abre com F7 e reúne opções para jogador, armas, veículos e mundo. As ações são bloqueadas quando o plugin deteta uma sessão online.', tags: ['C++', 'ScriptHookV', 'ASI plugin', 'GitHub Actions'], url: 'https://github.com/pedro-santos-dev-alt/GTA5-Enhanced-Story-Trainer' },
-    saveeditor: { image: 'images/save-game-editor-construction-simulator.webp', rows: ['Save files', 'Validação', 'Backups .bak'], summary: 'Editor local de saves para gerir perfil, dinheiro pessoal, XP e saldo da empresa. Valida os valores antes de gravar, mantém os ficheiros da empresa sincronizados e cria cópias de segurança .bak.', title: 'Construction Simulator 2022 Save Editor', kicker: 'Aplicação desktop · Ferramenta para jogos', copy: 'Editor local de saves que permite selecionar um perfil e gerir dinheiro pessoal, XP e saldo da empresa. Valida os valores antes de gravar, mantém dados espelhados da empresa sincronizados e cria cópias de segurança .bak.', tags: ['Save files', 'Perfis e XP', 'Validação', 'Backups .bak'], url: 'https://github.com/pedro-santos-dev-alt/Save-Game-Editor-Construction-Simulator.git' },
-    stock: { image: 'images/gestao-stocks.webp', rows: ['Node.js', 'Express', 'PostgreSQL'], summary: 'API REST para gerir stock, clientes e reparações num negócio de assistência técnica. Desenvolvida com Node.js, Express e PostgreSQL.', title: 'Gestão de stock para loja de reparações', kicker: 'API REST · Node.js · PostgreSQL', copy: 'Projeto de backend para gerir stock, clientes e reparações numa loja de assistência técnica. A API foi construída com Node.js, Express e PostgreSQL. O repositório contém o código e os detalhes de implementação.', tags: ['Node.js', 'Express', 'PostgreSQL', 'API REST'], url: 'https://github.com/pedro-santos-dev-alt/gestao-stock-loja-reparacoes' },
-    editor: { image: 'images/txt-editor.webp', rows: ['C#', 'Windows Forms', 'Regex'], summary: 'Editor simples com interface gráfica em Windows Forms e expressões regulares, com suporte para guardar ficheiros TXT e RTF.', title: 'Editor de texto', kicker: 'Aplicação desktop · C#', copy: 'Editor com interface gráfica desenvolvido em C# e Windows Forms. Trabalha com expressões regulares e permite guardar documentos nos formatos TXT e RTF.', tags: ['C#', 'Windows Forms', 'Regex', 'TXT / RTF'], url: 'https://github.com/pedro-santos-dev-alt/POO-PJ-TXT-Editor' },
-    benchmarks: { image: 'images/RTX-Benchmarks.webp', rows: ['HTML', 'CSS', 'JavaScript'], summary: 'Website académico para apresentar placas gráficas e comparar o respetivo desempenho através de benchmarks.', title: 'RTX Benchmarks', kicker: 'Desenvolvimento web', copy: 'Website académico dedicado à apresentação e comparação de placas gráficas e respetivos benchmarks. Consulta o repositório para ver o projeto completo.', tags: ['Web', 'Placas gráficas', 'Benchmarks'], url: 'https://github.com/pedro-santos-dev-alt/RTX-BENCHMARKS' },
-    cproject: { image: 'images/c-ipb.webp', rows: ['C', 'Algoritmos'], summary: 'Projeto académico desenvolvido em C para aplicar lógica de programação, algoritmos e fundamentos da linguagem.', title: 'Projeto C — IPB', kicker: 'Programação · C', copy: 'Projeto académico desenvolvido em C para aplicar lógica de programação e algoritmos no contexto do Instituto Politécnico de Bragança.', tags: ['C', 'Algoritmos', 'Projeto académico'], url: 'https://github.com/pedro-santos-dev-alt/C-Ipb-Project' },
-    bar: { image: 'images/projetp-DWEBII.webp', rows: ['HTML', 'CSS', 'Web design'], summary: 'Projeto de desenvolvimento web com foco no design de uma página de apresentação para um bar.', title: 'Website para um bar', kicker: 'Desenvolvimento web · Projeto académico', copy: 'Projeto de uma unidade curricular de desenvolvimento web, com foco no design de uma página de apresentação para um bar.', tags: ['HTML', 'CSS', 'Web design'], url: 'https://github.com/pedro-santos-dev-alt/Projeto-DWEBII' }
-  };
+  // Projetos mostrados no portátil da página inicial
+  const projects = [
+    {"image": "images/projetos/gta.webp", "title": "GTA V Enhanced Story Trainer", "rows": ["C++", "C#", "ScriptHookV"], "summary": "Trainer para o modo História do GTA V Enhanced, com um menu que abre com F10 e opções para jogador, armas, veículos e mundo. Ainda falta confirmar o funcionamento dentro do jogo.", "url": "https://github.com/pedro-santos-dev-alt/GTA5-Enhanced-Story-Trainer"},
+    {"image": "images/projetos/save.webp", "title": "Construction Simulator 2022 Save Editor", "rows": ["Python", "Tkinter", "Backups .bak"], "summary": "Editor de saves em Python que altera o dinheiro pessoal, o XP e o saldo da empresa diretamente nos ficheiros do jogo.", "url": "https://github.com/pedro-santos-dev-alt/Save-Game-Editor-Construction-Simulator"},
+    {"image": "images/projetos/stock.webp", "title": "Gestão de stock para loja de reparações", "rows": ["Node.js", "Express", "PostgreSQL"], "summary": "Aplicação para uma loja de assistência técnica gerir peças, clientes e reparações. A API foi feita com Node.js, Express e PostgreSQL.", "url": "https://github.com/pedro-santos-dev-alt/gestao-stock-loja-reparacoes"},
+    {"image": "images/projetos/rtx.webp", "title": "RTX Benchmarks", "rows": ["HTML", "CSS", "JavaScript"], "summary": "Website que compara quatro placas gráficas RTX em Cyberpunk 2077, Indiana Jones e Alan Wake 2.", "url": "https://github.com/pedro-santos-dev-alt/RTX-BENCHMARKS"},
+    {"image": "images/projetos/bar.webp", "title": "Website para um bar", "rows": ["PHP", "MySQL", "CSS"], "summary": "Website do bar Memórias no Mercado, com galeria, página sobre o espaço e um menu que vem de uma base de dados MySQL.", "url": "https://github.com/pedro-santos-dev-alt/projeto-dwebii"},
+    {"image": "images/projetos/texto.webp", "title": "Editor de texto", "rows": ["C#", "Windows Forms", "Regex"], "summary": "Editor de texto para Windows feito em C# com Windows Forms, que abre, guarda e imprime ficheiros TXT e RTF.", "url": "https://github.com/pedro-santos-dev-alt/POO-PJ-TXT-Editor"},
+    {"image": "images/projetos/livros.webp", "title": "Gestão de biblioteca em C", "rows": ["C", "Ficheiros de texto"], "summary": "Projeto académico do IPB: um programa de consola em C para gerir os livros, os leitores e os empréstimos de uma biblioteca.", "url": "https://github.com/pedro-santos-dev-alt/C-Ipb-Project"}
+  ];
 
   const originalTitle = document.title;
   let language = (() => {
@@ -201,16 +260,6 @@
       languageButton.setAttribute('aria-label', toEnglish ? 'Switch language to Portuguese' : 'Mudar idioma para inglês');
       languageButton.setAttribute('aria-pressed', String(toEnglish));
     }
-    const categoryNames = toEnglish ? { all: 'projects', web: 'web projects', apps: 'applications' } : { all: 'projetos', web: 'projetos web', apps: 'aplicações' };
-    filters.forEach((button) => {
-      const name = categoryNames[button.dataset.filter];
-      if (name) button.setAttribute('aria-label', `${toEnglish ? 'Filter' : 'Filtrar'} ${name}`);
-    });
-    const activeFilter = document.querySelector('[data-filter][aria-pressed="true"]');
-    if (activeFilter && filterStatus?.textContent.trim()) {
-      const count = [...projectCards].filter((card) => !card.hidden).length;
-      filterStatus.textContent = toEnglish ? `${count} ${count === 1 ? 'project' : 'projects'} shown.` : `${count} ${count === 1 ? 'projeto apresentado' : 'projetos apresentados'}.`;
-    }
     document.dispatchEvent(new CustomEvent('languagechange:site'));
   };
   languageButton?.addEventListener('click', () => {
@@ -219,30 +268,6 @@
     translatePage();
   });
 
-  const dialog = document.querySelector('.project-dialog');
-  if (dialog) {
-    const closeButton = dialog.querySelector('.dialog-close');
-    const tagContainer = dialog.querySelector('[data-dialog-tags]');
-    document.querySelectorAll('[data-project]').forEach((button) => button.addEventListener('click', () => {
-      const project = projects[button.dataset.project];
-      if (!project) return;
-      dialog.querySelector('[data-dialog-title]').textContent = language === 'en' ? translateValue(project.title) : project.title;
-      dialog.querySelector('[data-dialog-kicker]').textContent = language === 'en' ? translateValue(project.kicker) : project.kicker;
-      dialog.querySelector('[data-dialog-copy]').textContent = language === 'en' ? translateValue(project.copy) : project.copy;
-      dialog.querySelector('[data-dialog-link]').href = project.url;
-      tagContainer.replaceChildren(...project.tags.map((tag) => {
-        const element = document.createElement('li');
-        element.textContent = language === 'en' ? translateValue(tag) : tag;
-        return element;
-      }));
-      dialog.showModal();
-      closeButton.focus();
-    }));
-    closeButton.addEventListener('click', () => dialog.close());
-    dialog.addEventListener('click', (event) => {
-      if (event.target === dialog) dialog.close();
-    });
-  }
-  window.portfolio = { projects: Object.values(projects), t: (value) => (language === 'en' ? translateValue(value) : value) };
+  window.portfolio = { projects, t: (value) => (language === 'en' ? translateValue(value) : value) };
   translatePage();
 })();
