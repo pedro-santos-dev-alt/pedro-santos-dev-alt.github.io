@@ -3,6 +3,8 @@
   const items = $$('.project'), rows = $$('.activity tbody tr'), picks = $$('[data-pick]');
   const filters = $$('[data-filter]'), languages = $$('[data-lang]');
   let category = 'all', language = null;
+  const lines = ({ dataset }) => Object.fromEntries(dataset.langs.split(' ').map((entry) => { const [name, count] = entry.split(':'); return [name, Number(count)]; }));
+  const most = Math.max(...languages.map((button) => Number(button.querySelector('b').textContent)));
 
   const select = (id) => {
     $$('.detail').forEach((detail) => { detail.hidden = detail.id !== `d-${id}`; });
@@ -17,20 +19,21 @@
   }));
 
   // Os totais e as listas mostram só o que passa nos filtros
-  const matches = ({ dataset }) => (category === 'all' || dataset.category === category) && (!language || dataset.langs.split(' ').includes(language));
+  const inCategory = ({ dataset }) => category === 'all' || dataset.category === category;
+  const matches = (element) => inCategory(element) && (!language || language in lines(element));
   const apply = () => {
     const shown = items.filter(matches);
     [...items, ...rows].forEach((element) => { element.hidden = !matches(element); });
     const totals = {
       projects: shown.length,
       commits: shown.reduce((sum, { dataset }) => sum + Number(dataset.commits), 0),
-      langs: new Set(shown.flatMap(({ dataset }) => dataset.langs.split(' '))).size
+      langs: new Set(shown.flatMap((item) => Object.keys(lines(item)))).size
     };
     Object.entries(totals).forEach(([name, value]) => { document.querySelector(`[data-total="${name}"]`).textContent = value; });
     languages.forEach((button) => {
-      const count = items.filter((item) => (category === 'all' || item.dataset.category === category) && item.dataset.langs.split(' ').includes(button.dataset.lang)).length;
+      const count = items.filter(inCategory).reduce((sum, item) => sum + (lines(item)[button.dataset.lang] || 0), 0);
       button.querySelector('b').textContent = count;
-      button.querySelector('i').style.setProperty('--w', count / 3);
+      button.querySelector('i').style.setProperty('--w', count / most);
       button.disabled = !count;
       button.setAttribute('aria-pressed', String(button.dataset.lang === language));
     });
