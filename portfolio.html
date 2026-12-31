@@ -10,6 +10,7 @@
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-tight.woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
+  <script src="dashboard.js" defer></script>
   <script type="module" src="backdrop.js"></script>
 </head>
 <body class="page" id="top">
@@ -21,44 +22,124 @@
     <a class="tag" href="contact.html">Contacto</a>
     <button class="tag language-toggle" type="button" aria-label="Mudar idioma para inglês" title="Mudar para inglês" aria-pressed="false"><img class="language-flag" src="images/flag-uk.svg" alt="" width="22" height="15"><span class="language-code">EN</span></button>
   </nav>
-  <header class="masthead"><h1>Projetos</h1><p class="script">feitos por mim</p></header>
-  <main class="wrap">
-    <p class="lead">Trabalhos académicos e pessoais em desenvolvimento web, aplicações e programação.</p>
-    <section class="section" aria-label="Lista de projetos">
-      <div class="filters" role="group" aria-label="Filtrar projetos"><button class="tag" type="button" data-filter="all" aria-pressed="true">Todos <span>7</span></button><button class="tag" type="button" data-filter="web" aria-pressed="false">Web <span>3</span></button><button class="tag" type="button" data-filter="apps" aria-pressed="false">Aplicações <span>4</span></button></div>
-      <div class="projects">
-      <article class="project" data-category="apps">
-        <a class="shot" href="https://github.com/pedro-santos-dev-alt/GTA5-Enhanced-Story-Trainer" target="_blank" rel="noopener noreferrer" aria-label="Abrir repositório GTA V Enhanced Story Trainer"><img src="images/gta5-enhanced-story-trainer.svg" alt="Arte do GTA V Enhanced Story Trainer, mostrando a tecla F7 e o menu de jogador, armas, veículos e mundo" width="1200" height="675" loading="lazy"></a>
-        <div class="ticket"><p class="kicker">Plugin .asi · C++ · ScriptHookV</p><h2>GTA V Enhanced Story Trainer</h2><p>Trainer nativo para o modo História offline, com menu F7 para opções de jogador, armas, veículos e mundo. O menu bloqueia ações quando deteta uma sessão online.</p><ul class="chips"><li>C++</li><li>ScriptHookV</li><li>ASI plugin</li><li>GitHub Actions</li></ul><div class="actions"><a href="https://github.com/pedro-santos-dev-alt/GTA5-Enhanced-Story-Trainer" target="_blank" rel="noopener noreferrer">Ver código</a><button type="button" data-project="gtatrainer">Detalhes</button></div></div>
-      </article>
-      <article class="project" data-category="apps">
-        <a class="shot" href="https://github.com/pedro-santos-dev-alt/Save-Game-Editor-Construction-Simulator.git" target="_blank" rel="noopener noreferrer" aria-label="Abrir repositório Construction Simulator 2022 Save Editor"><img src="images/save-game-editor-construction-simulator.webp" alt="Interface do Construction Simulator 2022 Save Editor, com controlos para perfil, dinheiro, XP e saldo da empresa" width="1126" height="972" loading="lazy"></a>
-        <div class="ticket"><p class="kicker">Aplicação desktop · Ferramenta para jogos</p><h2>Construction Simulator 2022 Save Editor</h2><p>Editor local de saves para gerir perfil, dinheiro pessoal, XP e saldo da empresa. Valida os valores antes de gravar, mantém os ficheiros da empresa sincronizados e cria cópias de segurança .bak.</p><ul class="chips"><li>Save files</li><li>Validação</li><li>Backups .bak</li></ul><div class="actions"><a href="https://github.com/pedro-santos-dev-alt/Save-Game-Editor-Construction-Simulator.git" target="_blank" rel="noopener noreferrer">Ver código</a><button type="button" data-project="saveeditor">Detalhes</button></div></div>
-      </article>
-      <article class="project" data-category="web">
-        <a class="shot" href="https://github.com/pedro-santos-dev-alt/gestao-stock-loja-reparacoes" target="_blank" rel="noopener noreferrer" aria-label="Abrir repositório de Gestão de stock"><img src="images/gestao-stocks.webp" alt="Imagem do sistema de gestão de stock" width="900" height="540" loading="lazy"></a>
-        <div class="ticket"><p class="kicker">API · Node.js · PostgreSQL</p><h2>Gestão de stock para loja de reparações</h2><p>API REST para gerir stock, clientes e reparações num negócio de assistência técnica. Desenvolvida com Node.js, Express e PostgreSQL.</p><ul class="chips"><li>Node.js</li><li>Express</li><li>PostgreSQL</li></ul><div class="actions"><a href="https://github.com/pedro-santos-dev-alt/gestao-stock-loja-reparacoes" target="_blank" rel="noopener noreferrer">Ver código</a><button type="button" data-project="stock">Detalhes</button></div></div>
-      </article>
-      <article class="project" data-category="apps">
-        <a class="shot" href="https://github.com/pedro-santos-dev-alt/POO-PJ-TXT-Editor" target="_blank" rel="noopener noreferrer" aria-label="Abrir repositório do editor de texto"><img src="images/txt-editor.webp" alt="Interface gráfica do editor de texto" width="900" height="540" loading="lazy"></a>
-        <div class="ticket"><p class="kicker">Aplicação desktop · C#</p><h2>Editor de texto</h2><p>Editor simples com interface gráfica em Windows Forms e expressões regulares, com suporte para guardar ficheiros TXT e RTF.</p><ul class="chips"><li>C#</li><li>Windows Forms</li><li>Regex</li></ul><div class="actions"><a href="https://github.com/pedro-santos-dev-alt/POO-PJ-TXT-Editor" target="_blank" rel="noopener noreferrer">Ver código</a><button type="button" data-project="editor">Detalhes</button></div></div>
-      </article>
-      <article class="project" data-category="web">
-        <a class="shot" href="https://github.com/pedro-santos-dev-alt/RTX-BENCHMARKS" target="_blank" rel="noopener noreferrer" aria-label="Abrir repositório RTX Benchmarks"><img src="images/RTX-Benchmarks.webp" alt="Página do projeto RTX Benchmarks" width="900" height="540" loading="lazy"></a>
-        <div class="ticket"><p class="kicker">Desenvolvimento web</p><h2>RTX Benchmarks</h2><p>Website académico para apresentar placas gráficas e comparar o respetivo desempenho através de benchmarks.</p><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul><div class="actions"><a href="https://github.com/pedro-santos-dev-alt/RTX-BENCHMARKS" target="_blank" rel="noopener noreferrer">Ver código</a><button type="button" data-project="benchmarks">Detalhes</button></div></div>
-      </article>
-      <article class="project" data-category="apps">
-        <a class="shot" href="https://github.com/pedro-santos-dev-alt/C-Ipb-Project" target="_blank" rel="noopener noreferrer" aria-label="Abrir repositório do projeto C IPB"><img src="images/c-ipb.webp" alt="Ecrã do projeto de programação em C para o IPB" width="900" height="540" loading="lazy"></a>
-        <div class="ticket"><p class="kicker">Programação · C</p><h2>Projeto C — IPB</h2><p>Projeto académico desenvolvido em C para aplicar lógica de programação, algoritmos e fundamentos da linguagem.</p><ul class="chips"><li>C</li><li>Algoritmos</li></ul><div class="actions"><a href="https://github.com/pedro-santos-dev-alt/C-Ipb-Project" target="_blank" rel="noopener noreferrer">Ver código</a><button type="button" data-project="cproject">Detalhes</button></div></div>
-      </article>
-      <article class="project" data-category="web">
-        <a class="shot" href="https://github.com/pedro-santos-dev-alt/Projeto-DWEBII" target="_blank" rel="noopener noreferrer" aria-label="Abrir repositório do projeto de website para bar"><img src="images/projetp-DWEBII.webp" alt="Página de apresentação do projeto de website para bar" width="900" height="540" loading="lazy"></a>
-        <div class="ticket"><p class="kicker">Web design · Projeto académico</p><h2>Website para um bar</h2><p>Projeto de desenvolvimento web com foco no design de uma página de apresentação para um bar.</p><ul class="chips"><li>HTML</li><li>CSS</li><li>Web design</li></ul><div class="actions"><a href="https://github.com/pedro-santos-dev-alt/Projeto-DWEBII" target="_blank" rel="noopener noreferrer">Ver código</a><button type="button" data-project="bar">Detalhes</button></div></div>
-      </article>
-      </div>
-      <p class="filter-status sr-only" aria-live="polite"></p>
-    </section>
-    <dialog class="project-dialog ticket" aria-labelledby="dialog-title"><button class="dialog-close" type="button">Fechar</button><p class="kicker" data-dialog-kicker></p><h2 id="dialog-title" data-dialog-title></h2><p data-dialog-copy></p><ul class="chips" data-dialog-tags></ul><a class="button" data-dialog-link href="https://github.com/pedro-santos-dev-alt" target="_blank" rel="noopener noreferrer">Abrir repositório</a></dialog>
+  <header class="dash-head wrap">
+    <div><h1>Projetos</h1><p class="script">feitos por mim</p></div>
+    <div class="facts" aria-live="polite"><div><b data-total="projects">7</b> projetos</div><div><b data-total="commits">162</b> commits</div><div><b data-total="langs">8</b> linguagens</div></div>
+  </header>
+  <main class="wrap dash">
+    <div class="dash-bar"><div class="filters" role="group" aria-label="Filtrar projetos"><button class="tag" type="button" data-filter="all" aria-pressed="true">Todos</button><button class="tag" type="button" data-filter="web" aria-pressed="false">Web</button><button class="tag" type="button" data-filter="apps" aria-pressed="false">Aplicações</button></div><p class="stamp">Dados dos repositórios a 31 dez. 2026</p></div>
+    <div class="board">
+      <section class="panel picked" id="projeto" aria-label="Projeto selecionado">
+        <article class="detail" id="d-gtatrainer">
+          <div class="frame"><img class="art" src="images/projetos/gta.webp" alt="Tecla F10 roxa e iluminada numa avenida de arranha-céus ao pôr do sol" width="1600" height="1000"></div>
+          <div class="info">
+            <h2>GTA V Enhanced Story Trainer</h2>
+            <p class="type"><span>Plugin para jogo</span><span class="status">Em desenvolvimento</span></p>
+            <p>Trainer para o modo História do GTA V Enhanced, com um menu que abre com F10 e opções para jogador, armas, veículos e mundo. Ainda falta confirmar o funcionamento dentro do jogo.</p>
+            <ul class="points"><li>Bloqueia as ações quando deteta uma sessão online</li><li>Três variantes: ScriptHookV, ReShade e RAGE Plugin Hook</li></ul>
+            <dl><div><dt>Commits</dt><dd>25</dd></div><div><dt>Atividade</dt><dd>out. 2026</dd></div><div><dt>Equipa</dt><dd>Individual</dd></div></dl>
+            <a class="button" href="https://github.com/pedro-santos-dev-alt/GTA5-Enhanced-Story-Trainer" target="_blank" rel="noopener noreferrer">Abrir repositório</a>
+          </div>
+        </article>
+        <article class="detail" id="d-saveeditor" hidden>
+          <div class="frame"><img class="art" src="images/projetos/save.webp" alt="Disquete roxa com a etiqueta .bak ao lado de uma grua que levanta uma moeda de XP" width="1600" height="1000" loading="lazy"><img class="real" src="images/save-game-editor-construction-simulator.webp" alt="Captura real do projeto" width="1126" height="972" loading="lazy" hidden><button class="swap" type="button" aria-pressed="false">Ver captura real</button></div>
+          <div class="info">
+            <h2>Construction Simulator 2022 Save Editor</h2>
+            <p class="type"><span>Aplicação desktop</span></p>
+            <p>Editor de saves em Python que altera o dinheiro pessoal, o XP e o saldo da empresa diretamente nos ficheiros do jogo.</p>
+            <ul class="points"><li>Cria uma cópia .bak antes de gravar</li><li>Valida os valores e mantém iguais os dois ficheiros da empresa</li></ul>
+            <dl><div><dt>Commits</dt><dd>2</dd></div><div><dt>Atividade</dt><dd>out. 2026</dd></div><div><dt>Equipa</dt><dd>Individual</dd></div></dl>
+            <a class="button" href="https://github.com/pedro-santos-dev-alt/Save-Game-Editor-Construction-Simulator" target="_blank" rel="noopener noreferrer">Abrir repositório</a>
+          </div>
+        </article>
+        <article class="detail" id="d-stock" hidden>
+          <div class="frame"><img class="art" src="images/projetos/stock.webp" alt="Estante com caixas de peças, uma delas a laranja a avisar stock baixo, e um telemóvel aberto na bancada" width="1600" height="1000" loading="lazy"><img class="real" src="images/gestao-stocks.webp" alt="Captura real do projeto" width="1599" height="861" loading="lazy" hidden><button class="swap" type="button" aria-pressed="false">Ver captura real</button></div>
+          <div class="info">
+            <h2>Gestão de stock para loja de reparações</h2>
+            <p class="type"><span>Aplicação web e API</span></p>
+            <p>Aplicação para uma loja de assistência técnica gerir peças, clientes e reparações. A API foi feita com Node.js, Express e PostgreSQL.</p>
+            <ul class="points"><li>Desconta a peça ao stock quando a reparação é concluída</li><li>Mostra o total faturado com IVA e avisa quando há pouco stock</li></ul>
+            <dl><div><dt>Commits</dt><dd>13</dd></div><div><dt>Atividade</dt><dd>mar. 2026</dd></div><div><dt>Equipa</dt><dd>Individual</dd></div></dl>
+            <a class="button" href="https://github.com/pedro-santos-dev-alt/gestao-stock-loja-reparacoes" target="_blank" rel="noopener noreferrer">Abrir repositório</a>
+          </div>
+        </article>
+        <article class="detail" id="d-benchmarks" hidden>
+          <div class="frame"><img class="art" src="images/projetos/rtx.webp" alt="Placa gráfica com três ventoinhas iluminadas à frente de quatro colunas de FPS" width="1600" height="1000" loading="lazy"><img class="real" src="images/RTX-Benchmarks.webp" alt="Captura real do projeto" width="1558" height="1053" loading="lazy" hidden><button class="swap" type="button" aria-pressed="false">Ver captura real</button></div>
+          <div class="info">
+            <h2>RTX Benchmarks</h2>
+            <p class="type"><span>Website académico</span></p>
+            <p>Website que compara quatro placas gráficas RTX em Cyberpunk 2077, Indiana Jones e Alan Wake 2.</p>
+            <ul class="points"><li>Gráficos de FPS médios, 1% mais baixos e consumo</li><li>Página de notícias recolhidas com um servidor Node.js</li></ul>
+            <dl><div><dt>Commits</dt><dd>34</dd></div><div><dt>Atividade</dt><dd>mar. 2025 a mai. 2026</dd></div><div><dt>Equipa</dt><dd>Grupo de 3</dd></div></dl>
+            <a class="button" href="https://github.com/pedro-santos-dev-alt/RTX-BENCHMARKS" target="_blank" rel="noopener noreferrer">Abrir repositório</a>
+          </div>
+        </article>
+        <article class="detail" id="d-bar" hidden>
+          <div class="frame"><img class="art" src="images/projetos/bar.webp" alt="Dois cocktails num balcão de madeira, com azulejo aos quadrados e o néon Memórias ao fundo" width="1600" height="1000" loading="lazy"><img class="real" src="images/projetp-DWEBII.webp" alt="Captura real do projeto" width="1562" height="1196" loading="lazy" hidden><button class="swap" type="button" aria-pressed="false">Ver captura real</button></div>
+          <div class="info">
+            <h2>Website para um bar</h2>
+            <p class="type"><span>Website académico</span></p>
+            <p>Website do bar Memórias no Mercado, com galeria, página sobre o espaço e um menu que vem de uma base de dados MySQL.</p>
+            <ul class="points"><li>Início de sessão e perfil de utilizador</li><li>Gestão do menu reservada ao administrador</li></ul>
+            <dl><div><dt>Commits</dt><dd>1</dd></div><div><dt>Atividade</dt><dd>mai. 2026</dd></div><div><dt>Equipa</dt><dd>Individual</dd></div></dl>
+            <a class="button" href="https://github.com/pedro-santos-dev-alt/projeto-dwebii" target="_blank" rel="noopener noreferrer">Abrir repositório</a>
+          </div>
+        </article>
+        <article class="detail" id="d-editor" hidden>
+          <div class="frame"><img class="art" src="images/projetos/texto.webp" alt="Folha com linhas de texto e uma lupa sobre uma palavra destacada" width="1600" height="1000" loading="lazy"><img class="real" src="images/txt-editor.webp" alt="Captura real do projeto" width="1999" height="1324" loading="lazy" hidden><button class="swap" type="button" aria-pressed="false">Ver captura real</button></div>
+          <div class="info">
+            <h2>Editor de texto</h2>
+            <p class="type"><span>Aplicação desktop</span></p>
+            <p>Editor de texto para Windows feito em C# com Windows Forms, que abre, guarda e imprime ficheiros TXT e RTF.</p>
+            <ul class="points"><li>Localiza e substitui texto com expressões regulares</li><li>Tipo e tamanho de letra, negrito e itálico</li></ul>
+            <dl><div><dt>Commits</dt><dd>23</dd></div><div><dt>Atividade</dt><dd>mai. a jun. 2025</dd></div><div><dt>Equipa</dt><dd>Grupo de 3</dd></div></dl>
+            <a class="button" href="https://github.com/pedro-santos-dev-alt/POO-PJ-TXT-Editor" target="_blank" rel="noopener noreferrer">Abrir repositório</a>
+          </div>
+        </article>
+        <article class="detail" id="d-cproject" hidden>
+          <div class="frame"><img class="art" src="images/projetos/livros.webp" alt="Livros numa prateleira entre duas chavetas douradas, com um livro aberto e um cartão de leitor" width="1600" height="1000" loading="lazy"><img class="real" src="images/c-ipb.webp" alt="Captura real do projeto" width="1533" height="1337" loading="lazy" hidden><button class="swap" type="button" aria-pressed="false">Ver captura real</button></div>
+          <div class="info">
+            <h2>Gestão de biblioteca em C</h2>
+            <p class="type"><span>Programa de consola</span></p>
+            <p>Projeto académico do IPB: um programa de consola em C para gerir os livros, os leitores e os empréstimos de uma biblioteca.</p>
+            <ul class="points"><li>Regista empréstimos e devoluções</li><li>Guarda os dados em ficheiros de texto e mostra relatórios</li></ul>
+            <dl><div><dt>Commits</dt><dd>64</dd></div><div><dt>Atividade</dt><dd>dez. 2024 a jan. 2025</dd></div><div><dt>Equipa</dt><dd>Grupo de 3</dd></div></dl>
+            <a class="button" href="https://github.com/pedro-santos-dev-alt/C-Ipb-Project" target="_blank" rel="noopener noreferrer">Abrir repositório</a>
+          </div>
+        </article>
+      </section>
+      <section class="panel gallery" aria-labelledby="g-title">
+        <h2 id="g-title">Escolhe um projeto</h2>
+        <ul>
+          <li class="project" data-id="gtatrainer" data-category="apps" data-langs="C++ C#" data-commits="25"><button type="button" data-pick="gtatrainer" aria-pressed="true"><img src="images/projetos/gta-m.webp" alt="" width="640" height="400" loading="lazy"><b>GTA V Enhanced Story Trainer</b><span class="langs">C++, C#</span></button></li>
+          <li class="project" data-id="saveeditor" data-category="apps" data-langs="Python" data-commits="2"><button type="button" data-pick="saveeditor" aria-pressed="false"><img src="images/projetos/save-m.webp" alt="" width="640" height="400" loading="lazy"><b>Construction Simulator 2022 Save Editor</b><span class="langs">Python</span></button></li>
+          <li class="project" data-id="stock" data-category="web" data-langs="JavaScript HTML" data-commits="13"><button type="button" data-pick="stock" aria-pressed="false"><img src="images/projetos/stock-m.webp" alt="" width="640" height="400" loading="lazy"><b>Gestão de stock para loja de reparações</b><span class="langs">JavaScript, HTML</span></button></li>
+          <li class="project" data-id="benchmarks" data-category="web" data-langs="HTML CSS JavaScript" data-commits="34"><button type="button" data-pick="benchmarks" aria-pressed="false"><img src="images/projetos/rtx-m.webp" alt="" width="640" height="400" loading="lazy"><b>RTX Benchmarks</b><span class="langs">HTML, CSS, JavaScript</span></button></li>
+          <li class="project" data-id="bar" data-category="web" data-langs="PHP CSS HTML JavaScript" data-commits="1"><button type="button" data-pick="bar" aria-pressed="false"><img src="images/projetos/bar-m.webp" alt="" width="640" height="400" loading="lazy"><b>Website para um bar</b><span class="langs">PHP, CSS, HTML, JavaScript</span></button></li>
+          <li class="project" data-id="editor" data-category="apps" data-langs="C#" data-commits="23"><button type="button" data-pick="editor" aria-pressed="false"><img src="images/projetos/texto-m.webp" alt="" width="640" height="400" loading="lazy"><b>Editor de texto</b><span class="langs">C#</span></button></li>
+          <li class="project" data-id="cproject" data-category="apps" data-langs="C" data-commits="64"><button type="button" data-pick="cproject" aria-pressed="false"><img src="images/projetos/livros-m.webp" alt="" width="640" height="400" loading="lazy"><b>Gestão de biblioteca em C</b><span class="langs">C</span></button></li>
+        </ul>
+      </section>
+      <section class="panel activity" aria-labelledby="a-title">
+        <h2 id="a-title">Commits por mês</h2>
+        <table>
+          <thead><tr class="years"><td></td><th colspan="1" scope="colgroup"><span>2024</span></th><th colspan="12" scope="colgroup" class="y">2025</th><th colspan="10" scope="colgroup" class="y">2026</th><td></td></tr><tr class="months"><td></td><th scope="col"><abbr title="dez. 2024">D</abbr></th><th scope="col" class=y><abbr title="jan. 2025">J</abbr></th><th scope="col"><abbr title="fev. 2025">F</abbr></th><th scope="col"><abbr title="mar. 2025">M</abbr></th><th scope="col"><abbr title="abr. 2025">A</abbr></th><th scope="col"><abbr title="mai. 2025">M</abbr></th><th scope="col"><abbr title="jun. 2025">J</abbr></th><th scope="col"><abbr title="jul. 2025">J</abbr></th><th scope="col"><abbr title="ago. 2025">A</abbr></th><th scope="col"><abbr title="set. 2025">S</abbr></th><th scope="col"><abbr title="out. 2025">O</abbr></th><th scope="col"><abbr title="nov. 2025">N</abbr></th><th scope="col"><abbr title="dez. 2025">D</abbr></th><th scope="col" class=y><abbr title="jan. 2026">J</abbr></th><th scope="col"><abbr title="fev. 2026">F</abbr></th><th scope="col"><abbr title="mar. 2026">M</abbr></th><th scope="col"><abbr title="abr. 2026">A</abbr></th><th scope="col"><abbr title="mai. 2026">M</abbr></th><th scope="col"><abbr title="jun. 2026">J</abbr></th><th scope="col"><abbr title="jul. 2026">J</abbr></th><th scope="col"><abbr title="ago. 2026">A</abbr></th><th scope="col"><abbr title="set. 2026">S</abbr></th><th scope="col"><abbr title="out. 2026">O</abbr></th><th scope="col" class="sum">Total</th></tr></thead>
+          <tbody>
+            <tr data-id="gtatrainer" data-category="apps" data-langs="C++ C#" data-commits="25"><th scope="row"><button type="button" data-pick="gtatrainer" aria-pressed="true">GTA V Enhanced Story Trainer</button></th><td data-l="0"></td><td data-l="0" class=y></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0" class=y></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="3">25</td><td class="sum">25</td></tr>
+            <tr data-id="saveeditor" data-category="apps" data-langs="Python" data-commits="2"><th scope="row"><button type="button" data-pick="saveeditor" aria-pressed="false">Construction Simulator 2022 Save Editor</button></th><td data-l="0"></td><td data-l="0" class=y></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0" class=y></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="1">2</td><td class="sum">2</td></tr>
+            <tr data-id="stock" data-category="web" data-langs="JavaScript HTML" data-commits="13"><th scope="row"><button type="button" data-pick="stock" aria-pressed="false">Gestão de stock para loja de reparações</button></th><td data-l="0"></td><td data-l="0" class=y></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0" class=y></td><td data-l="0"></td><td data-l="2">13</td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td class="sum">13</td></tr>
+            <tr data-id="benchmarks" data-category="web" data-langs="HTML CSS JavaScript" data-commits="34"><th scope="row"><button type="button" data-pick="benchmarks" aria-pressed="false">RTX Benchmarks</button></th><td data-l="0"></td><td data-l="0" class=y></td><td data-l="0"></td><td data-l="3">23</td><td data-l="1">4</td><td data-l="2">6</td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0" class=y></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="1">1</td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td class="sum">34</td></tr>
+            <tr data-id="bar" data-category="web" data-langs="PHP CSS HTML JavaScript" data-commits="1"><th scope="row"><button type="button" data-pick="bar" aria-pressed="false">Website para um bar</button></th><td data-l="0"></td><td data-l="0" class=y></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0" class=y></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="1">1</td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td class="sum">1</td></tr>
+            <tr data-id="editor" data-category="apps" data-langs="C#" data-commits="23"><th scope="row"><button type="button" data-pick="editor" aria-pressed="false">Editor de texto</button></th><td data-l="0"></td><td data-l="0" class=y></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="3">21</td><td data-l="1">2</td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0" class=y></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td class="sum">23</td></tr>
+            <tr data-id="cproject" data-category="apps" data-langs="C" data-commits="64"><th scope="row"><button type="button" data-pick="cproject" aria-pressed="false">Gestão de biblioteca em C</button></th><td data-l="4">57</td><td data-l="2" class=y>7</td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0" class=y></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td data-l="0"></td><td class="sum">64</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="panel languages" aria-labelledby="l-title">
+        <h2 id="l-title">Projetos por linguagem</h2>
+        <ul><li><button type="button" data-lang="HTML" aria-pressed="false"><span>HTML</span><i style="--w:1.000"></i><b>3</b></button></li><li><button type="button" data-lang="JavaScript" aria-pressed="false"><span>JavaScript</span><i style="--w:1.000"></i><b>3</b></button></li><li><button type="button" data-lang="C#" aria-pressed="false"><span>C#</span><i style="--w:0.667"></i><b>2</b></button></li><li><button type="button" data-lang="CSS" aria-pressed="false"><span>CSS</span><i style="--w:0.667"></i><b>2</b></button></li><li><button type="button" data-lang="C" aria-pressed="false"><span>C</span><i style="--w:0.333"></i><b>1</b></button></li><li><button type="button" data-lang="C++" aria-pressed="false"><span>C++</span><i style="--w:0.333"></i><b>1</b></button></li><li><button type="button" data-lang="PHP" aria-pressed="false"><span>PHP</span><i style="--w:0.333"></i><b>1</b></button></li><li><button type="button" data-lang="Python" aria-pressed="false"><span>Python</span><i style="--w:0.333"></i><b>1</b></button></li></ul>
+      </section>
+    </div>
   </main>
   <footer class="foot wrap"><p>© <span data-year></span> Pedro Teixeira Santos</p><nav aria-label="Ligações"><a href="https://github.com/pedro-santos-dev-alt" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/pedro-santos-b41504161" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:pedrosatos2006@gmail.com">Email</a><a href="#top">Voltar ao topo</a></nav></footer>
 </body>
