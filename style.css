@@ -183,7 +183,7 @@ html[lang="en"] .masthead h1[data-long] { font-size: 14.2vw; }
 .info .button:hover { background: var(--lilac); }
 
 .gallery { grid-column: span 12; }
-.gallery ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 22px; margin-top: 14px; list-style: none; }
+.gallery ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 22px; margin-top: 14px; list-style: none; }
 .gallery button { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 16px; width: 100%; text-align: left; }
 .gallery img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; outline: 2px solid transparent; outline-offset: 3px; transition: outline-color .15s; }
 .gallery b { display: block; margin-bottom: 3px; font-size: 17px; font-weight: 650; line-height: 1.25; }
@@ -288,8 +288,7 @@ html[lang="en"] .masthead h1[data-long] { font-size: 14.2vw; }
   .ticket { padding: 36px 28px 30px; }
 }
 @media (min-width: 821px) and (max-width: 1180px) {
-  .gallery button { grid-template-columns: minmax(0, 1fr); gap: 9px; }
-  .gallery li button { align-content: start; height: 100%; }
+  .gallery ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .activity, .languages { grid-column: span 12; }
 }
 @media (max-width: 480px) { .pair { grid-template-columns: 1fr; } }
