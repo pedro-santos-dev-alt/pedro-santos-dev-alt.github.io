@@ -3,6 +3,12 @@
   if (year) year.textContent = new Date().getFullYear();
 
   const english = {
+    "Website de demonstração": "Demo website",
+    "Marcação de eventos para um café": "Event booking for a café",
+    "Página inicial do site do café, com uma mesa de bilhar, e o calendário de marcações num telemóvel": "Home page of the café website, with a pool table, and the booking calendar on a phone",
+    "Site para marcar festas e convívios num café com bilhar e setas. No calendário, cada bola de bilhar é um dia livre e cada buraco é um dia ocupado.": "A website for booking parties and get-togethers at a café with pool and darts. In the calendar, each pool ball is a free day and each pocket is a taken one.",
+    "O dono aceita ou recusa pedidos, bloqueia datas e consulta o histórico": "The owner accepts or declines requests, blocks dates and checks the history",
+    "É uma demonstração: os dados são de exemplo e nada é enviado": "It is a demo: the data is sample data and nothing is sent",
     "Editor de texto para Windows": "Text editor for Windows",
     "Versão 1.3.5": "Version 1.3.5",
     "Captura de ecrã para Windows": "Screen capture for Windows",
@@ -136,6 +142,7 @@
   const projects = [
     {"image": "images/projetos/lume.webp", "title": "Lume", "rows": ["C#", "WPF", ".NET 8"], "summary": "Editor de texto para Windows que abre, guarda e imprime ficheiros TXT e RTF. Inclui o Web Studio, onde se escreve HTML, CSS e JavaScript com pré-visualização ao lado.", "url": "https://github.com/pedro-santos-dev-alt/Lume-Text-Editor"},
     {"image": "images/projetos/cliplite.webp", "title": "ClipLite", "rows": ["Rust", "Win32", "GDI"], "summary": "Aplicação portátil que captura um monitor ou uma janela à escolha. Com F8 guarda os últimos 15, 30 ou 60 segundos, e também grava vídeo contínuo.", "url": "https://github.com/pedro-santos-dev-alt/ClipLite"},
+    {"image": "images/projetos/cafe.webp", "title": "Marcação de eventos para um café", "rows": ["React", "TypeScript", "Tailwind CSS"], "summary": "Site para marcar festas e convívios num café com bilhar e setas. No calendário, cada bola de bilhar é um dia livre e cada buraco é um dia ocupado.", "url": "https://github.com/pedro-santos-dev-alt/site-eventos-cafe"},
     {"image": "images/projetos/stock.webp", "title": "Gestão de stock para loja de reparações", "rows": ["Node.js", "Express", "PostgreSQL"], "summary": "Aplicação para uma loja de assistência técnica gerir peças, clientes e reparações. A API foi feita com Node.js, Express e PostgreSQL.", "url": "https://github.com/pedro-santos-dev-alt/gestao-stock-loja-reparacoes"}
   ];
 
