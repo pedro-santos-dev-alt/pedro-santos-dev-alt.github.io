@@ -58,7 +58,7 @@ const BACKDROP = `${COMMON}
 void main() { frag = vec4(silk(cssPx(), .16) + grain(), 1.); }`;
 
 const SCENE = `${COMMON}
-uniform float uDive, uMix, uDir, uIntro;
+uniform float uDive, uMix, uDir, uIntro, uAside, uSide;
 uniform vec4 uPerson, uRect;        // x, y, largura, altura
 uniform vec4 uTrail[8];             // posição e velocidade do rato
 uniform sampler2D uWord, uPhoto, uLight, uA, uB;
@@ -81,8 +81,11 @@ vec3 heroLayer(vec2 px) {
   vec2 bent = px - push * .9 - wave;
   vec3 c = silk(bent, 1.);
 
+  // na apresentação, a pessoa chega-se ao lado e o nome sai
+  vec2 at0 = uPerson.xy + vec2(uSide * uAside, 0.);
+
   // luz de estúdio por trás da pessoa
-  vec2 pc = uPerson.xy + uPerson.zw * vec2(.43, .30);
+  vec2 pc = at0 + uPerson.zw * vec2(.43, .30);
   float halo = length((px - pc) / vec2(uPerson.w * .62, uPerson.w * .52));
   c += vec3(.44, .22, .92) * exp(-halo * halo * 1.4) * .46 * uIntro;
 
@@ -93,11 +96,11 @@ vec3 heroLayer(vec2 px) {
   vec2 off = vec2(split / uRes.x, 0.);
   float r = texture(uWord, wuv - off).a, g = texture(uWord, wuv).a, b = texture(uWord, wuv + off).a;
   float sheen = .96 + .14 * noise(px / vec2(220., 60.) + uTime * .25);
-  c = mix(c, vec3(1., .985, 1.) * sheen, vec3(r, g, b) * show);
+  c = mix(c, vec3(1., .985, 1.) * sheen, vec3(r, g, b) * show * (1. - uAside));
 
   // pessoa
   vec2 lean = (uMouse / uRes - .5) * vec2(-10., -5.) * (1. - uDive);
-  vec2 uv = (px - uPerson.xy - lean) / uPerson.zw;
+  vec2 uv = (px - at0 - lean) / uPerson.zw;
   if (uv.x > -.3 && uv.x < 1.3 && uv.y > -.2 && uv.y < 1.1) {
     vec2 cl = clamp(uv, 0., 1.);
     vec3 map = texture(uLight, cl).rgb;
@@ -369,7 +372,7 @@ export async function createScene(canvas, { photo, light, shots, word, reduced }
   bind('A', shown);
   bind('B', shown);
 
-  const state = { dive: 0, mix: 0, dir: 1, intro: reduced() ? 1 : 0 };
+  const state = { dive: 0, mix: 0, dir: 1, intro: reduced() ? 1 : 0, aside: 0 };
   const trail = Array.from({ length: 8 }, () => ({ x: -999, y: -999, vx: 0, vy: 0 }));
   const flat = new Float32Array(32);
   let old = null, beat = 0;
@@ -389,6 +392,7 @@ export async function createScene(canvas, { photo, light, shots, word, reduced }
       gl.uniform1f(at('uMix'), state.mix);
       gl.uniform1f(at('uDir'), state.dir);
       gl.uniform1f(at('uIntro'), state.intro);
+      gl.uniform1f(at('uAside'), state.aside);
     }
   });
 
@@ -407,9 +411,10 @@ export async function createScene(canvas, { photo, light, shots, word, reduced }
   let introduced = false;
 
   return {
-    layout(W, H, rect, figure) {
+    layout(W, H, rect, figure, side) {
       wordTexture = texture(word(W, H), 0, wordTexture);
       gl.uniform4f(at('uPerson'), figure.x, figure.y, figure.w, figure.h);
+      gl.uniform1f(at('uSide'), side);
       gl.uniform4f(at('uRect'), rect.x, rect.y, rect.w, rect.h);
       if (!introduced) {
         introduced = true;
@@ -420,6 +425,11 @@ export async function createScene(canvas, { photo, light, shots, word, reduced }
     },
     pointer(x, y) { if (!reduced()) view.aim(x, y); },
     dive() { load(1); return animate(1700, (t) => { state.dive = smooth(t); }); },
+    aside(target, now) {
+      const from = state.aside;
+      if (now) { state.aside = target; return null; }
+      return animate(900, (t) => { state.aside = from + (target - from) * smooth(t); });
+    },
     back() { return animate(1300, (t) => { state.dive = 1 - smooth(t); }); },
     async show(i, direction = 1) {
       const mine = ++token, next = await load(i);

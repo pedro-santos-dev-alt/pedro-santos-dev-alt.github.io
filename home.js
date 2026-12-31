@@ -1,7 +1,7 @@
 const { projects, t } = window.portfolio;
 const $ = (id) => document.getElementById(id);
 const body = document.body, root = document.documentElement;
-const canvas = $('scene'), ticket = $('ticket'), desc = $('desc'), shot = $('shot'), caseUI = $('case'), hero = $('hero');
+const canvas = $('scene'), ticket = $('ticket'), desc = $('desc'), shot = $('shot'), caseUI = $('case'), hero = $('hero'), intro = $('intro'), letter = $('letter');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const wait = (ms) => new Promise((done) => setTimeout(done, motion.matches ? 0 : ms));
 let scene = null, mode = 'hero', index = 0, busy = true;
@@ -38,7 +38,7 @@ function layout() {
   const height = small ? Math.min(H * 0.74, W * 1.72) : Math.min(H * 0.98, W * 0.86);
   const width = height * 0.68;
   const figure = { x: W / 2 - width * (small ? 0.47 : 0.475), y: H - height + (small ? H * 0.03 : H * 0.055), w: width, h: height };
-  scene?.layout(W, H, rect, figure);
+  scene?.layout(W, H, rect, figure, small ? 0 : W * -0.25);
 }
 
 // O nome é desenhado numa tela com as medidas do título, para os shaders o poderem deformar
@@ -66,42 +66,59 @@ function word(W, H) {
   return board;
 }
 
+// Três momentos: fotografia (hero), carta de apresentação (intro) e projetos (case)
 function setMode(next) {
   mode = next;
   const open = next === 'case';
   body.classList.toggle('is-case', open);
+  body.classList.toggle('is-intro', next === 'intro');
   root.classList.toggle('is-case-root', open);
   caseUI.inert = !open;
-  hero.inert = open;
+  intro.inert = next !== 'intro';
+  hero.inert = next !== 'hero';
   $(open ? 'nav-home' : 'nav-work').removeAttribute('aria-current');
   $(open ? 'nav-work' : 'nav-home').setAttribute('aria-current', 'page');
-  history.replaceState(null, '', open ? '#projetos' : location.pathname + location.search);
+  const hash = { case: '#projetos', intro: '#apresentacao' }[next];
+  history.replaceState(null, '', hash || location.pathname + location.search);
+  if (next === 'intro') { letter.scrollTop = 0; letter.focus({ preventScroll: true }); }
 }
 
-async function open() {
-  if (busy || mode === 'case') return;
+async function go(target) {
+  if (busy || mode === target) return;
   busy = true;
-  body.classList.add('leaving');
-  const dive = scene?.dive();
-  await wait(1050);
-  setMode('case');
-  await dive;
-  busy = false;
-}
-
-async function close() {
-  if (busy || mode === 'hero') return;
-  busy = true;
-  setMode('hero');
-  await scene?.back();
-  body.classList.remove('leaving');
-  if (index) { index = 0; fill(); await scene?.show(0); }
+  const from = mode;
+  if (target === 'case') {
+    body.classList.add('leaving');
+    body.classList.remove('is-intro');
+    const dive = scene?.dive();
+    await wait(1050);
+    setMode('case');
+    await dive;
+  } else if (target === 'intro') {
+    body.classList.add('leaving');
+    if (from === 'case') {
+      body.classList.remove('is-case');
+      scene?.aside(1, true);
+      root.classList.remove('is-case-root');
+      await scene?.back();
+      setMode('intro');
+    } else {
+      setMode('intro');
+      await scene?.aside(1);
+    }
+  } else {
+    setMode('hero');
+    if (from === 'case') { scene?.aside(0, true); await scene?.back(); }
+    body.classList.remove('leaving');
+    if (from === 'intro') await scene?.aside(0);
+  }
+  if (from === 'case' && index) { index = 0; fill(); await scene?.show(0); }
   busy = false;
 }
 
 async function step(direction) {
   if (busy || mode !== 'case') return;
-  if (index + direction < 0) { close(); return; }
+  if (index + direction < 0) { go('intro'); return; }
   busy = true;
   index = (index + direction) % projects.length;
   fill();
@@ -111,25 +128,30 @@ async function step(direction) {
 
 const advance = (direction) => {
   if (mode === 'case') step(direction);
-  else if (direction > 0) open();
+  else if (mode === 'intro') go(direction > 0 ? 'case' : 'hero');
+  else if (direction > 0) go('intro');
 };
+// em ecrãs pequenos a carta pode ter de deslizar antes de se avançar
+const scrolls = (direction) => mode === 'intro' && (direction > 0 ? letter.scrollTop + letter.clientHeight < letter.scrollHeight - 2 : letter.scrollTop > 2);
 
 let lock = 0;
 addEventListener('wheel', (event) => {
   if (event.ctrlKey) return;
+  if (scrolls(Math.sign(event.deltaY))) { lock = Date.now() + 500; if (letter.contains(event.target)) return; letter.scrollTop += event.deltaY; }
   event.preventDefault();
   if (Date.now() < lock || Math.abs(event.deltaY) < 18) return;
   lock = Date.now() + 900;
   advance(Math.sign(event.deltaY));
 }, { passive: false });
 
-let touch = null;
-addEventListener('touchstart', (event) => { touch = event.touches.length === 1 ? event.touches[0] : null; }, { passive: true });
+let touch = null, room = {};
+addEventListener('touchstart', (event) => { touch = event.touches.length === 1 ? event.touches[0] : null; room = { [-1]: scrolls(-1), 1: scrolls(1) }; }, { passive: true });
 addEventListener('touchend', (event) => {
   if (!touch) return;
   const dx = touch.clientX - event.changedTouches[0].clientX, dy = touch.clientY - event.changedTouches[0].clientY;
   touch = null;
   if (Math.max(Math.abs(dx), Math.abs(dy)) < 40) return;
+  if (Math.abs(dy) >= Math.abs(dx) && room[Math.sign(dy)]) return;
   advance(Math.sign(Math.abs(dx) > Math.abs(dy) ? dx : dy));
 }, { passive: true });
 
@@ -137,16 +159,21 @@ addEventListener('keydown', (event) => {
   if (event.ctrlKey || event.metaKey || event.altKey) return;
   if (event.key === ' ' && event.target.closest('a, button')) return;
   const direction = { ArrowDown: 1, PageDown: 1, ' ': 1, ArrowRight: 1, ArrowUp: -1, PageUp: -1, ArrowLeft: -1 }[event.key];
-  if (direction) { event.preventDefault(); advance(direction); }
-  if (event.key === 'Escape') close();
+  if (direction) {
+    event.preventDefault();
+    if (scrolls(direction)) letter.scrollBy({ top: direction * letter.clientHeight * 0.7 });
+    else advance(direction);
+  }
+  if (event.key === 'Escape') go(mode === 'case' ? 'intro' : 'hero');
 });
 
 if (matchMedia('(hover: hover)').matches) {
   addEventListener('pointermove', (event) => scene?.pointer(event.clientX, event.clientY));
 }
-$('nav-home').addEventListener('click', (event) => { event.preventDefault(); close(); });
-$('nav-work').addEventListener('click', (event) => { event.preventDefault(); open(); });
-$('enter').addEventListener('click', open);
+$('nav-home').addEventListener('click', (event) => { event.preventDefault(); go('hero'); });
+$('nav-work').addEventListener('click', (event) => { event.preventDefault(); go('case'); });
+$('enter').addEventListener('click', () => go('intro'));
+$('work').addEventListener('click', () => go('case'));
 $('prev').addEventListener('click', () => step(-1));
 $('next').addEventListener('click', () => step(1));
 addEventListener('resize', layout);
@@ -165,4 +192,5 @@ try {
   root.classList.add('no-gl');
 }
 busy = false;
-if (location.hash === '#projetos') open();
+if (location.hash === '#projetos') go('case');
+if (location.hash === '#apresentacao') go('intro');
