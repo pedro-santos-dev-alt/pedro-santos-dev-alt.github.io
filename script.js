@@ -153,7 +153,7 @@
     "Falar comigo": "Get in touch",
     "Ver o percurso": "See my experience",
     'programador e técnico': 'developer & technician', 'Programador e Técnico de Informática': 'Developer and IT Technician',
-    'Foco': 'Focus', 'Local': 'Location', 'Telefone': 'Phone', 'Software · Sistemas': 'Software · Systems',
+    'Foco': 'Focus', 'Local': 'Location', 'Software · Sistemas': 'Software · Systems',
     'Projeto anterior': 'Previous project', 'Projeto seguinte': 'Next project', 'Ver os projetos': 'See the projects', 'Ver todos em lista': 'View all as a list',
     'Projeto em destaque no ecrã do portátil': 'Project shown on the laptop screen',
     'aprender, experimentar, resolver': 'learn, experiment, solve', 'feitos por mim': 'made by me', 'vamos conversar?': 'let’s talk?',
