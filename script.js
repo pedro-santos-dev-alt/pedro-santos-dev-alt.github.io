@@ -3,6 +3,19 @@
   if (year) year.textContent = new Date().getFullYear();
 
   const english = {
+    "Painel com a faturação dos últimos 30 dias, num gráfico de pontos": "Dashboard with the last 30 days of revenue, as a dot chart",
+    "Lista de reparações com peças, total e estado": "List of repairs with parts, total and status",
+    "Edição de uma reparação com duas peças e o total com IVA": "Editing a repair with two parts and the total with VAT",
+    "Lista de peças com unidades, disponibilidade e preço": "List of parts with units, availability and price",
+    "Lista de clientes com contactos e número de reparações": "List of customers with contacts and number of repairs",
+    "Painel de faturação da aplicação, com a lista de peças em stock à frente": "The app’s revenue dashboard, with the list of parts in stock in front",
+    "Aplicação para gerir as peças, os clientes, as reparações e a faturação de uma loja. Corre no próprio computador, com Node.js, Express e SQLite, sem depender da internet.": "An application to manage a shop’s parts, customers, repairs and revenue. It runs on the shop’s own computer, with Node.js, Express and SQLite, without relying on the internet.",
+    "As peças saem do stock quando a reparação é concluída e voltam se for reaberta": "Parts leave stock when a repair is completed and return if it is reopened",
+    "Faturação com IVA e aviso das peças a repor": "Revenue with VAT and a warning for parts to restock",
+    "Login com palavra-passe e guia em PDF de cada reparação": "Password login and a PDF slip for each repair",
+    "mar. a dez. 2026": "Mar to Dec 2026",
+    "Ver captura seguinte": "Next screenshot",
+    "Voltar à primeira imagem": "Back to first image",
     "Website de demonstração": "Demo website",
     "Marcação de eventos para um café": "Event booking for a café",
     "Página inicial do site do café, com uma mesa de bilhar, e o calendário de marcações num telemóvel": "Home page of the café website, with a pool table, and the booking calendar on a phone",
@@ -30,10 +43,6 @@
     "nov. 2026": "Nov 2026",
     "dez. 2026": "Dec 2026",
     "Aplicação web e API": "Web application and API",
-    "Estante com caixas de peças, uma delas a laranja a avisar stock baixo, e um telemóvel aberto na bancada": "Shelves of part boxes, one glowing orange for low stock, and an open phone on the workbench",
-    "Aplicação para uma loja de assistência técnica gerir peças, clientes e reparações. A API foi feita com Node.js, Express e PostgreSQL.": "An application for a repair shop to manage parts, customers and repairs. The API was built with Node.js, Express and PostgreSQL.",
-    "Desconta a peça ao stock quando a reparação é concluída": "Takes the part out of stock when a repair is completed",
-    "Mostra o total faturado com IVA e avisa quando há pouco stock": "Shows the total invoiced with VAT and warns when stock is low",
     "Individual": "Individual",
     "Grupo de 3": "Group of 3",
     "Atividade": "Activity",
@@ -46,7 +55,6 @@
     "Commits por mês": "Commits per month",
     "Captura real do projeto": "Real screenshot of the project",
     "Ver captura real": "Show real screenshot",
-    "Ver ilustração": "Show illustration",
     "out. 2026": "Oct 2026",
     "mar. 2026": "Mar 2026",
     "mai. 2026": "May 2026",
@@ -143,7 +151,7 @@
     {"image": "images/projetos/lume.webp", "title": "Lume", "rows": ["C#", "WPF", ".NET 8"], "summary": "Editor de texto para Windows que abre, guarda e imprime ficheiros TXT e RTF. Inclui o Web Studio, onde se escreve HTML, CSS e JavaScript com pré-visualização ao lado.", "url": "https://github.com/pedro-santos-dev-alt/Lume-Text-Editor"},
     {"image": "images/projetos/cliplite.webp", "title": "ClipLite", "rows": ["Rust", "Win32", "GDI"], "summary": "Aplicação portátil que captura um monitor ou uma janela à escolha. Com F8 guarda os últimos 15, 30 ou 60 segundos, e também grava vídeo contínuo.", "url": "https://github.com/pedro-santos-dev-alt/ClipLite"},
     {"image": "images/projetos/cafe.webp", "title": "Marcação de eventos para um café", "rows": ["React", "TypeScript", "Tailwind CSS"], "summary": "Site para marcar festas e convívios num café com bilhar e setas. No calendário, cada bola de bilhar é um dia livre e cada buraco é um dia ocupado.", "url": "https://github.com/pedro-santos-dev-alt/site-eventos-cafe"},
-    {"image": "images/projetos/stock.webp", "title": "Gestão de stock para loja de reparações", "rows": ["Node.js", "Express", "PostgreSQL"], "summary": "Aplicação para uma loja de assistência técnica gerir peças, clientes e reparações. A API foi feita com Node.js, Express e PostgreSQL.", "url": "https://github.com/pedro-santos-dev-alt/gestao-stock-loja-reparacoes"}
+    {"image": "images/projetos/oficina.webp", "title": "Gestão de stock para loja de reparações", "rows": ["Node.js", "Express", "SQLite"], "summary": "Aplicação para gerir as peças, os clientes, as reparações e a faturação de uma loja. Corre no próprio computador, com Node.js, Express e SQLite, sem depender da internet.", "url": "https://github.com/pedro-santos-dev-alt/gestao-stock-loja-reparacoes"}
   ];
 
   const originalTitle = document.title;

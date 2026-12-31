@@ -44,12 +44,15 @@
   filters.forEach((button) => button.addEventListener('click', () => { category = button.dataset.filter; language = null; apply(); }));
   languages.forEach((button) => button.addEventListener('click', () => { language = language === button.dataset.lang ? null : button.dataset.lang; apply(); }));
 
-  const label = (button) => { button.textContent = window.portfolio.t(button.getAttribute('aria-pressed') === 'true' ? 'Ver ilustração' : 'Ver captura real'); };
+  // O botão passa pelas capturas do projeto e volta à imagem inicial
+  const label = (button) => {
+    const shots = [...button.parentElement.querySelectorAll('.real')], current = shots.findIndex((shot) => !shot.hidden);
+    button.textContent = window.portfolio.t(current < 0 ? 'Ver captura real' : current < shots.length - 1 ? 'Ver captura seguinte' : 'Voltar à primeira imagem');
+  };
   $$('.swap').forEach((button) => button.addEventListener('click', () => {
-    const real = button.getAttribute('aria-pressed') !== 'true', frame = button.parentElement;
-    button.setAttribute('aria-pressed', String(real));
-    frame.querySelector('.real').hidden = !real;
-    frame.querySelector('.art').hidden = real;
+    const frames = [...button.parentElement.querySelectorAll('.art, .real')];
+    const next = (frames.findIndex((image) => !image.hidden) + 1) % frames.length;
+    frames.forEach((image, index) => { image.hidden = index !== next; });
     label(button);
   }));
   document.addEventListener('languagechange:site', () => $$('.swap').forEach(label));
