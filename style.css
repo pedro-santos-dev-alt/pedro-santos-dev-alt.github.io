@@ -141,7 +141,9 @@ html[lang="en"] .masthead h1[data-long] { font-size: 14.2vw; }
 
 .split { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: clamp(28px, 4vw, 64px); align-items: start; margin-top: 36px; }
 .timeline { display: grid; gap: 22px; list-style: none; }
-.timeline h3 { font-size: clamp(25px, 2.5vw, 34px); }
+.part { margin-bottom: 18px; font-size: clamp(22px, 2.2vw, 30px); font-weight: 750; line-height: 1.1; letter-spacing: -.02em; }
+.timeline + .part { margin-top: 44px; }
+.timeline h4 { font-family: "Anton", Impact, sans-serif; font-weight: 400; line-height: 1.08; text-transform: uppercase; text-wrap: balance; font-size: clamp(25px, 2.5vw, 34px); }
 .timeline .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; padding-bottom: 5px; margin-bottom: 14px; border-bottom: 1.5px dotted #2a2a2a; font-size: 14px; font-weight: 700; }
 .timeline .place { margin: 6px 0 12px; font-weight: 600; color: var(--violet); }
 .timeline ul:not(.chips) { margin: 10px 0 0 18px; }
