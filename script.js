@@ -1,6 +1,4 @@
 (() => {
-  document.documentElement.classList.add('js');
-
   const year = document.querySelector('[data-year]');
   if (year) year.textContent = new Date().getFullYear();
 
@@ -19,9 +17,6 @@
     'Pedro Santos, início': 'Pedro Santos, home',
     'Navegação principal': 'Main navigation', 'Retrato de Pedro Teixeira Santos': 'Portrait of Pedro Teixeira Santos',
     'Menu conceptual do GTA V Enhanced Story Trainer com a tecla F7 e opções de jogador, armas, veículos e mundo': 'Concept artwork for the GTA V Enhanced Story Trainer, with the F7 key and player, weapon, vehicle and world options',
-    'Ativar tema claro': 'Switch to light theme', 'Ativar tema escuro': 'Switch to dark theme',
-    'Mudar tema': 'Change theme', 'Mudar para tema claro': 'Switch to light theme', 'Mudar para tema escuro': 'Switch to dark theme',
-    'Mudar idioma para inglês': 'Switch language to Portuguese', 'Mudar idioma para português': 'Switch language to English',
     'A estudar e a construir em Chaves, Portugal': 'Studying and building in Chaves, Portugal',
     'Olá, sou o Pedro.': 'Hi, I’m Pedro.', 'Crio soluções digitais': 'I build digital solutions', 'e resolvo problemas técnicos.': 'and solve technical problems.',
     'Estudante de Informática no IPB, com experiência em desenvolvimento de software, sistemas e suporte técnico. Gosto de perceber como as coisas funcionam — e de as fazer funcionar melhor.': 'IT student at IPB with experience in software development, systems and technical support. I enjoy understanding how things work — and making them work better.',
@@ -115,7 +110,45 @@
     'Nome': 'Name', 'O teu nome': 'Your name', 'Mensagem': 'Message', 'Em que posso ajudar?': 'How can I help?',
     'nome@exemplo.com': 'name@example.com',
     'Enviar mensagem': 'Send message', 'O envio é processado pelo FormSubmit. Também podes escrever diretamente para': 'Messages are sent via FormSubmit. You can also email', 'o meu email': 'me directly',
-    'Profile': 'Profile', 'Mensagem através do portefólio do Pedro': 'Message through Pedro’s portfolio'
+    'Profile': 'Profile', 'Mensagem através do portefólio do Pedro': 'Message through Pedro’s portfolio',
+    'programador e técnico': 'developer & technician', 'Programador e Técnico de Informática': 'Developer and IT Technician',
+    'Foco': 'Focus', 'Local': 'Location', 'Telefone': 'Phone', 'Software · Sistemas': 'Software · Systems',
+    'Projeto anterior': 'Previous project', 'Projeto seguinte': 'Next project', 'Ver os projetos': 'See the projects', 'Ver todos em lista': 'View all as a list',
+    'Projeto em destaque no ecrã do portátil': 'Project shown on the laptop screen',
+    'aprender, experimentar, resolver': 'learn, experiment, solve', 'feitos por mim': 'made by me', 'vamos conversar?': 'let’s talk?',
+    'Concluí o TeSP em Informática na Universidade Politécnica de Bragança. A minha formação combina programação, desenvolvimento web e móvel, redes, sistemas operativos e manutenção de hardware.': 'I completed a Higher Professional Technical Course in IT at the Polytechnic University of Bragança. My studies combined programming, web and mobile development, networking, operating systems and hardware maintenance.',
+    'Curioso por natureza. Prático por formação.': 'Curious by nature. Practical by training.',
+    'anos de percurso em informática': 'years in IT', 'qualificações técnicas': 'technical qualifications', 'estágios curriculares': 'curricular internships',
+    'Escola Profissional de Chaves · EQF 4': 'Chaves Vocational School · EQF 4', 'Universidade Politécnica de Bragança · Mirandela · EQF 5': 'Polytechnic University of Bragança · Mirandela · EQF 5',
+    'Português (nativo)': 'Portuguese (native)', 'Inglês': 'English', 'Fechar': 'Close', 'Ligações': 'Links'
+  };
+
+  const filters = document.querySelectorAll('[data-filter]');
+  const projectCards = document.querySelectorAll('.project[data-category]');
+  const filterStatus = document.querySelector('.filter-status');
+  filters.forEach((button) => button.addEventListener('click', () => {
+    const category = button.dataset.filter;
+    let visibleCount = 0;
+    filters.forEach((filter) => {
+      const selected = filter === button;
+      filter.setAttribute('aria-pressed', String(selected));
+    });
+    projectCards.forEach((card) => {
+      const isVisible = category === 'all' || card.dataset.category === category;
+      card.hidden = !isVisible;
+      if (isVisible) visibleCount += 1;
+    });
+    if (filterStatus) filterStatus.textContent = language === 'en' ? `${visibleCount} ${visibleCount === 1 ? 'project' : 'projects'} shown.` : `${visibleCount} ${visibleCount === 1 ? 'projeto apresentado' : 'projetos apresentados'}.`;
+  }));
+
+  const projects = {
+    gtatrainer: { image: 'images/gta5-enhanced-story-trainer.svg', rows: ['C++', 'ScriptHookV', 'ASI plugin'], summary: 'Trainer nativo para o modo História offline, com menu F7 para opções de jogador, armas, veículos e mundo. O menu bloqueia ações quando deteta uma sessão online.', title: 'GTA V Enhanced Story Trainer', kicker: 'Plugin .asi · C++ · ScriptHookV', copy: 'Trainer nativo para o modo História offline do GTA V Enhanced. O menu abre com F7 e reúne opções para jogador, armas, veículos e mundo. As ações são bloqueadas quando o plugin deteta uma sessão online.', tags: ['C++', 'ScriptHookV', 'ASI plugin', 'GitHub Actions'], url: 'https://github.com/pedro-santos-dev-alt/GTA5-Enhanced-Story-Trainer' },
+    saveeditor: { image: 'images/save-game-editor-construction-simulator.webp', rows: ['Save files', 'Validação', 'Backups .bak'], summary: 'Editor local de saves para gerir perfil, dinheiro pessoal, XP e saldo da empresa. Valida os valores antes de gravar, mantém os ficheiros da empresa sincronizados e cria cópias de segurança .bak.', title: 'Construction Simulator 2022 Save Editor', kicker: 'Aplicação desktop · Ferramenta para jogos', copy: 'Editor local de saves que permite selecionar um perfil e gerir dinheiro pessoal, XP e saldo da empresa. Valida os valores antes de gravar, mantém dados espelhados da empresa sincronizados e cria cópias de segurança .bak.', tags: ['Save files', 'Perfis e XP', 'Validação', 'Backups .bak'], url: 'https://github.com/pedro-santos-dev-alt/Save-Game-Editor-Construction-Simulator.git' },
+    stock: { image: 'images/gestao-stocks.webp', rows: ['Node.js', 'Express', 'PostgreSQL'], summary: 'API REST para gerir stock, clientes e reparações num negócio de assistência técnica. Desenvolvida com Node.js, Express e PostgreSQL.', title: 'Gestão de stock para loja de reparações', kicker: 'API REST · Node.js · PostgreSQL', copy: 'Projeto de backend para gerir stock, clientes e reparações numa loja de assistência técnica. A API foi construída com Node.js, Express e PostgreSQL. O repositório contém o código e os detalhes de implementação.', tags: ['Node.js', 'Express', 'PostgreSQL', 'API REST'], url: 'https://github.com/pedro-santos-dev-alt/gestao-stock-loja-reparacoes' },
+    editor: { image: 'images/txt-editor.webp', rows: ['C#', 'Windows Forms', 'Regex'], summary: 'Editor simples com interface gráfica em Windows Forms e expressões regulares, com suporte para guardar ficheiros TXT e RTF.', title: 'Editor de texto', kicker: 'Aplicação desktop · C#', copy: 'Editor com interface gráfica desenvolvido em C# e Windows Forms. Trabalha com expressões regulares e permite guardar documentos nos formatos TXT e RTF.', tags: ['C#', 'Windows Forms', 'Regex', 'TXT / RTF'], url: 'https://github.com/pedro-santos-dev-alt/POO-PJ-TXT-Editor' },
+    benchmarks: { image: 'images/RTX-Benchmarks.webp', rows: ['HTML', 'CSS', 'JavaScript'], summary: 'Website académico para apresentar placas gráficas e comparar o respetivo desempenho através de benchmarks.', title: 'RTX Benchmarks', kicker: 'Desenvolvimento web', copy: 'Website académico dedicado à apresentação e comparação de placas gráficas e respetivos benchmarks. Consulta o repositório para ver o projeto completo.', tags: ['Web', 'Placas gráficas', 'Benchmarks'], url: 'https://github.com/pedro-santos-dev-alt/RTX-BENCHMARKS' },
+    cproject: { image: 'images/c-ipb.webp', rows: ['C', 'Algoritmos'], summary: 'Projeto académico desenvolvido em C para aplicar lógica de programação, algoritmos e fundamentos da linguagem.', title: 'Projeto C — IPB', kicker: 'Programação · C', copy: 'Projeto académico desenvolvido em C para aplicar lógica de programação e algoritmos no contexto do Instituto Politécnico de Bragança.', tags: ['C', 'Algoritmos', 'Projeto académico'], url: 'https://github.com/pedro-santos-dev-alt/C-Ipb-Project' },
+    bar: { image: 'images/projetp-DWEBII.webp', rows: ['HTML', 'CSS', 'Web design'], summary: 'Projeto de desenvolvimento web com foco no design de uma página de apresentação para um bar.', title: 'Website para um bar', kicker: 'Desenvolvimento web · Projeto académico', copy: 'Projeto de uma unidade curricular de desenvolvimento web, com foco no design de uma página de apresentação para um bar.', tags: ['HTML', 'CSS', 'Web design'], url: 'https://github.com/pedro-santos-dev-alt/Projeto-DWEBII' }
   };
 
   const originalTitle = document.title;
@@ -123,6 +156,7 @@
     try { return localStorage.getItem('portfolio-language') === 'en' ? 'en' : 'pt'; } catch { return 'pt'; }
   })();
   const originalTextNodes = new WeakMap();
+  const originalAttributes = new WeakMap();
   const languageButton = document.querySelector('.language-toggle');
   const translateValue = (value) => english[value] || value;
   const translatePage = () => {
@@ -147,17 +181,17 @@
         textNode.nodeValue = `${leading}${originalTextNodes.get(textNode)}${trailing}`;
       }
     }
-    document.querySelectorAll('[aria-label], [title], [placeholder], [alt], meta[name="description"], meta[property="og:title"], meta[property="og:description"]').forEach((element) => {
+    document.querySelectorAll('[aria-label]:not(.language-toggle), [title]:not(.language-toggle), [placeholder], [alt], meta[name="description"], meta[property="og:title"], meta[property="og:description"]').forEach((element) => {
       const attributes = ['aria-label', 'title', 'placeholder', 'alt', 'content'].filter((attribute) => element.hasAttribute(attribute));
       attributes.forEach((attribute) => {
-        const keyName = `pt${attribute.charAt(0).toUpperCase()}${attribute.slice(1)}`;
+        const originals = originalAttributes.get(element) || {};
         if (toEnglish) {
-          const original = element.dataset[keyName] || element.getAttribute(attribute);
+          const original = originals[attribute] || element.getAttribute(attribute);
           if (english[original]) {
-            element.dataset[keyName] = original;
+            originalAttributes.set(element, { ...originals, [attribute]: original });
             element.setAttribute(attribute, english[original]);
           }
-        } else if (element.dataset[keyName]) element.setAttribute(attribute, element.dataset[keyName]);
+        } else if (originals[attribute]) element.setAttribute(attribute, originals[attribute]);
       });
     });
     if (languageButton) {
@@ -172,12 +206,12 @@
       const name = categoryNames[button.dataset.filter];
       if (name) button.setAttribute('aria-label', `${toEnglish ? 'Filter' : 'Filtrar'} ${name}`);
     });
-    const activeFilter = document.querySelector('[data-filter].active');
+    const activeFilter = document.querySelector('[data-filter][aria-pressed="true"]');
     if (activeFilter && filterStatus?.textContent.trim()) {
       const count = [...projectCards].filter((card) => !card.hidden).length;
       filterStatus.textContent = toEnglish ? `${count} ${count === 1 ? 'project' : 'projects'} shown.` : `${count} ${count === 1 ? 'projeto apresentado' : 'projetos apresentados'}.`;
     }
-    setTheme(document.body.dataset.theme || 'dark');
+    document.dispatchEvent(new CustomEvent('languagechange:site'));
   };
   languageButton?.addEventListener('click', () => {
     language = language === 'en' ? 'pt' : 'en';
@@ -185,72 +219,6 @@
     translatePage();
   });
 
-  const themeButton = document.querySelector('.theme-toggle');
-  const themeIcon = themeButton?.querySelector('i');
-  const themeColor = document.querySelector('meta[name="theme-color"]');
-  const savedTheme = (() => {
-    try { return localStorage.getItem('portfolio-theme'); } catch { return null; }
-  })();
-  const setTheme = (theme) => {
-    document.body.dataset.theme = theme;
-    if (themeColor) themeColor.content = theme === 'dark' ? '#090d1b' : '#f3f2fa';
-    if (themeButton) {
-      const next = theme === 'dark' ? (language === 'en' ? 'light' : 'claro') : (language === 'en' ? 'dark' : 'escuro');
-      themeButton.setAttribute('aria-label', language === 'en' ? `Switch to ${next} theme` : `Ativar tema ${next}`);
-      themeButton.title = language === 'en' ? `Switch to ${next} theme` : `Mudar para tema ${next}`;
-      if (themeIcon) themeIcon.className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
-    }
-  };
-  setTheme(savedTheme === 'light' ? 'light' : 'dark');
-  themeButton?.addEventListener('click', () => {
-    const nextTheme = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
-    setTheme(nextTheme);
-    try { localStorage.setItem('portfolio-theme', nextTheme); } catch { /* Storage can be disabled. */ }
-  });
-
-  const revealItems = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries, currentObserver) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          currentObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -28px 0px' });
-    revealItems.forEach((item) => observer.observe(item));
-  } else {
-    revealItems.forEach((item) => item.classList.add('is-visible'));
-  }
-
-  const filters = document.querySelectorAll('[data-filter]');
-  const projectCards = document.querySelectorAll('.project-card[data-category]');
-  const filterStatus = document.querySelector('.filter-status');
-  filters.forEach((button) => button.addEventListener('click', () => {
-    const category = button.dataset.filter;
-    let visibleCount = 0;
-    filters.forEach((filter) => {
-      const selected = filter === button;
-      filter.classList.toggle('active', selected);
-      filter.setAttribute('aria-pressed', String(selected));
-    });
-    projectCards.forEach((card) => {
-      const isVisible = category === 'all' || card.dataset.category === category;
-      card.hidden = !isVisible;
-      if (isVisible) visibleCount += 1;
-    });
-    if (filterStatus) filterStatus.textContent = language === 'en' ? `${visibleCount} ${visibleCount === 1 ? 'project' : 'projects'} shown.` : `${visibleCount} ${visibleCount === 1 ? 'projeto apresentado' : 'projetos apresentados'}.`;
-  }));
-
-  const projects = {
-    gtatrainer: { title: 'GTA V Enhanced Story Trainer', kicker: 'Plugin .asi · C++ · ScriptHookV', copy: 'Trainer nativo para o modo História offline do GTA V Enhanced. O menu abre com F7 e reúne opções para jogador, armas, veículos e mundo. As ações são bloqueadas quando o plugin deteta uma sessão online.', tags: ['C++', 'ScriptHookV', 'ASI plugin', 'GitHub Actions'], url: 'https://github.com/pedro-santos-dev-alt/GTA5-Enhanced-Story-Trainer' },
-    saveeditor: { title: 'Construction Simulator 2022 Save Editor', kicker: 'Aplicação desktop · Ferramenta para jogos', copy: 'Editor local de saves que permite selecionar um perfil e gerir dinheiro pessoal, XP e saldo da empresa. Valida os valores antes de gravar, mantém dados espelhados da empresa sincronizados e cria cópias de segurança .bak.', tags: ['Save files', 'Perfis e XP', 'Validação', 'Backups .bak'], url: 'https://github.com/pedro-santos-dev-alt/Save-Game-Editor-Construction-Simulator.git' },
-    stock: { title: 'Gestão de stock para loja de reparações', kicker: 'API REST · Node.js · PostgreSQL', copy: 'Projeto de backend para gerir stock, clientes e reparações numa loja de assistência técnica. A API foi construída com Node.js, Express e PostgreSQL. O repositório contém o código e os detalhes de implementação.', tags: ['Node.js', 'Express', 'PostgreSQL', 'API REST'], url: 'https://github.com/pedro-santos-dev-alt/gestao-stock-loja-reparacoes' },
-    editor: { title: 'Editor de texto', kicker: 'Aplicação desktop · C#', copy: 'Editor com interface gráfica desenvolvido em C# e Windows Forms. Trabalha com expressões regulares e permite guardar documentos nos formatos TXT e RTF.', tags: ['C#', 'Windows Forms', 'Regex', 'TXT / RTF'], url: 'https://github.com/pedro-santos-dev-alt/POO-PJ-TXT-Editor' },
-    benchmarks: { title: 'RTX Benchmarks', kicker: 'Desenvolvimento web', copy: 'Website académico dedicado à apresentação e comparação de placas gráficas e respetivos benchmarks. Consulta o repositório para ver o projeto completo.', tags: ['Web', 'Placas gráficas', 'Benchmarks'], url: 'https://github.com/pedro-santos-dev-alt/RTX-BENCHMARKS' },
-    cproject: { title: 'Projeto C — IPB', kicker: 'Programação · C', copy: 'Projeto académico desenvolvido em C para aplicar lógica de programação e algoritmos no contexto do Instituto Politécnico de Bragança.', tags: ['C', 'Algoritmos', 'Projeto académico'], url: 'https://github.com/pedro-santos-dev-alt/C-Ipb-Project' },
-    bar: { title: 'Website para um bar', kicker: 'Desenvolvimento web · Projeto académico', copy: 'Projeto de uma unidade curricular de desenvolvimento web, com foco no design de uma página de apresentação para um bar.', tags: ['HTML', 'CSS', 'Web design'], url: 'https://github.com/pedro-santos-dev-alt/Projeto-DWEBII' }
-  };
   const dialog = document.querySelector('.project-dialog');
   if (dialog) {
     const closeButton = dialog.querySelector('.dialog-close');
@@ -263,7 +231,7 @@
       dialog.querySelector('[data-dialog-copy]').textContent = language === 'en' ? translateValue(project.copy) : project.copy;
       dialog.querySelector('[data-dialog-link]').href = project.url;
       tagContainer.replaceChildren(...project.tags.map((tag) => {
-        const element = document.createElement('span');
+        const element = document.createElement('li');
         element.textContent = language === 'en' ? translateValue(tag) : tag;
         return element;
       }));
@@ -275,5 +243,6 @@
       if (event.target === dialog) dialog.close();
     });
   }
+  window.portfolio = { projects: Object.values(projects), t: (value) => (language === 'en' ? translateValue(value) : value) };
   translatePage();
 })();
