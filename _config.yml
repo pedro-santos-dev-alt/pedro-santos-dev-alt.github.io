@@ -1,0 +1,4 @@
+# O GitHub Pages converte ficheiros Markdown em páginas. Estes são só para quem trabalha no repositório.
+exclude:
+  - CLAUDE.md
+  - docs/

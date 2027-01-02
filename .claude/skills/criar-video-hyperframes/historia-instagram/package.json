@@ -1,0 +1,14 @@
+{
+  "name": "video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.10.84 preview",
+    "check": "npx --yes hyperframes@0.10.84 check",
+    "render": "npx --yes hyperframes@0.10.84 render",
+    "share": "npx --yes hyperframes@0.10.84 share"
+  },
+  "dependencies": {
+    "gsap": "^3.15.0"
+  }
+}
